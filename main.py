@@ -1,6 +1,7 @@
 import pygame, sys
 from settings import *
 from menu import Menu
+from level import Level
 
 
 class Game:
@@ -8,12 +9,14 @@ class Game:
         pygame.init()
         self.fullscreen = False
         self.screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT), pygame.SCALED)
-        pygame.display.set_caption("Meadow Days")
+        pygame.display.set_caption("Meadow days")
         self.clock = pygame.time.Clock()
 
         self.state = 'menu'
         self.menu = Menu(self)
         self.font = pygame.font.Font(FONT_PATH, 32)
+
+        self.level = Level()
 
     def toggle_fullscreen(self):
         if self.fullscreen == True:
@@ -33,9 +36,7 @@ class Game:
                 self.state = 'menu'
                 self.menu.screen_name = 'main'
 
-        self.screen.fill((90, 160, 70))
-        text = self.font.render("Hra běží. Stiskněte ESC (zpět do menu).", False, (255, 255, 255))
-        self.screen.blit(text, (30, 30))
+        self.level.run(dt)
 
     def run(self):
         while True:
@@ -44,7 +45,7 @@ class Game:
                 if event.type == pygame.QUIT:
                     self.quit()
 
-            dt = self.clock.tick(60) / 1000
+            dt = self.clock.tick() / 1000
 
             if self.state == 'menu':
                 self.menu.update(events)
