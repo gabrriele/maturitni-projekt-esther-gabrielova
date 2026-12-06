@@ -34,8 +34,17 @@ class Player(pygame.sprite.Sprite):
 
 
     def move(self, dt):
-        self.pos += self.direction * self.speed * dt
-        self.rect.center = self.pos
+        # normalize vector = aby se ve všech směrech player pohyboval stejně rychle => pygame musí znát length vektoru
+        if self.direction.magnitude() > 0:
+            self.direction = self.direction.normalize()
+
+        # pohyb horizontalne
+        self.pos.x += self.direction.x * self.speed * dt
+        self.rect.centerx = self.pos.x
+
+        # pohyb vertikalne
+        self.pos.y += self.direction.y * self.speed * dt
+        self.rect.centery = self.pos.y
 
 
 
