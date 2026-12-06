@@ -3,6 +3,7 @@ from settings import *
 from menu import Menu
 from level import Level
 
+#NAPOSLEDY: 1:50:50
 
 class Game:
     def __init__(self):
